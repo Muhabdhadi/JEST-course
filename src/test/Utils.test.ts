@@ -1,6 +1,50 @@
-import {getStringInfo, toUpperCase} from '../app/Utils';
+import {getStringInfo, StringUtils, toUpperCase} from '../app/Utils';
 
 describe('Utils test suite', () => {
+
+    describe.only('StringUtils tests', () => {
+         let sut: StringUtils;
+            
+        beforeEach(() => {
+            sut = new StringUtils();
+        });
+            
+        it('Should return correct upperCase', () => {
+            //Act
+            const actual = sut.toUpperCase('abc');
+
+            //Asset
+            expect(actual).toBe('ABC')
+        })
+
+        it('Should throw error on invalid argument - function', () => {
+            function expectError() {
+                const actual = sut.toUpperCase('');
+            }
+
+            expect(expectError).toThrow()
+            expect(expectError).toThrow('Invalid argument!')
+        })
+
+         it('Should throw error on invalid argument - arrow function', () => {
+            expect(() => {
+                sut.toUpperCase('');
+            }).toThrow();
+
+            expect(() => {
+                sut.toUpperCase('');
+            }).toThrow('Invalid argument!')
+        })
+
+        it('Should throw error on invalid argument - try catch block', () => {
+           try {
+            sut.toUpperCase('')
+           } catch (error) {
+            expect(error).toBeInstanceOf(Error);
+            expect(error).toHaveProperty('message', 'Invalid argument!');
+           }
+        })
+    })
 
     it('should return uppercase of a valid string', () => {
 
@@ -10,12 +54,12 @@ describe('Utils test suite', () => {
         //act:
         const actual = sut('abc')
 
-        //assert:
+        //assert: 
         expect(actual).toBe(expected);
     })
 
     describe('ToUpperCase example', () => {
-        it.only.each([
+        it.each([
             {input: 'abc', expected: 'ABC'},
             {input: 'My-String', expected: 'MY-STRING'},
             {input: 'def', expected: 'DEF'}
